@@ -1,5 +1,8 @@
 <Solution>
-  <Project Path="Umbraco.Community.PropertyNavigator.TestSite/Umbraco.Community.PropertyNavigator.TestSite.csproj" />
-  <Project Path="Umbraco.Community.PropertyNavigator.TestSite.V18/Umbraco.Community.PropertyNavigator.TestSite.V18.csproj" />
+  <Folder Name="/TestSites/">
+    <Project Path="TestSites/V17/Umbraco.Community.PropertyNavigator.TestSite.V17.csproj" />
+    <Project Path="TestSites/V18/Umbraco.Community.PropertyNavigator.TestSite.V18.csproj" />
+    <Project Path="TestSites/V19/Umbraco.Community.PropertyNavigator.TestSite.V19.csproj" />
+  </Folder>
   <Project Path="Umbraco.Community.PropertyNavigator/Umbraco.Community.PropertyNavigator.csproj" />
 </Solution>

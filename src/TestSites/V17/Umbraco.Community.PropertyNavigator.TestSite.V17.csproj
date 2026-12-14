@@ -8,8 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Clean" Version="7.0.8" />
-    <PackageReference Include="Umbraco.Cms" Version="17.7.0" />
-    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.7.0" />
+    <PackageReference Include="Umbraco.Cms" Version="17.9.0" />
+    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.9.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -19,7 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Umbraco.Community.PropertyNavigator\Umbraco.Community.PropertyNavigator.csproj" />
+    <!-- The package restores on its own against its 17.0.0 floor, as NuGet consumers get it. -->
+    <ProjectReference Include="..\..\Umbraco.Community.PropertyNavigator\Umbraco.Community.PropertyNavigator.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

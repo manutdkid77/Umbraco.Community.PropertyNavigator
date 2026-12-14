@@ -22,6 +22,25 @@ function deepQuery(selector, root = document) {
   return null;
 }
 
+// A property description as the editor shows it, in plain text. Descriptions may contain HTML and Markdown, for
+// example Clean's "Is Indexable": a sentence, then a collapsed <details> "More information" block with a Markdown
+// link. Collapsed <details> blocks are dropped (the editor shows them closed), the rest of the HTML becomes its text
+// content (DOMParser runs no scripts and loads nothing), and basic Markdown is reduced to its text.
+function plainDescription(text) {
+  const toText = (s) => new DOMParser().parseFromString(s, "text/html").body.textContent ?? "";
+  const unmark = (s) =>
+    s
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // [text](url) and ![alt](url)
+      .replace(/`([^`]*)`/g, "$1")
+      .replace(/(\*\*|__)(.+?)\1/g, "$2")
+      .replace(/\*([^*\s][^*]*?)\*/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+  const withoutDetails = unmark(toText(text.replace(/<details[\s\S]*?<\/details>/gi, " ")));
+  // A description that is only a <details> block keeps its text rather than disappearing.
+  return withoutDetails || unmark(toText(text));
+}
+
 const RING_PADDING = 10; // px between the field's content and the highlight ring
 const RING_INSET = 4; // min px between the ring and the edge of the field's uui-box
 
@@ -159,7 +178,10 @@ export class PropertyNavigatorBase extends UmbLitElement {
       this.observe(
         context.structure.contentTypeProperties,
         (props) => {
-          this._properties = props ?? [];
+          // Descriptions can hold HTML and Markdown, which the editor renders; list and match them as plain text.
+          this._properties = (props ?? []).map((p) =>
+            p.description ? { ...p, description: plainDescription(p.description) } : p,
+          );
         },
         "propNavProperties",
       );
