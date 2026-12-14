@@ -6,6 +6,20 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0]
+
+### Added
+
+- Umbraco 19 support. The same package covers 17, 18 and 19; its Umbraco
+  dependency range is now `[17.0.0, 20.0.0)`.
+
+### Fixed
+
+- Descriptions with HTML or Markdown in them, such as the Clean starter kit's
+  "Is Indexable", showed the raw markup in the dropdown. They now show as plain
+  text without the collapsed "More information" section, and the filter only
+  matches the text you can see.
+
 ## [1.2.0]
 
 ### Added
@@ -101,7 +115,8 @@ First release, for Umbraco 17.
 - `appsettings.json` settings under `PropertyNavigator`: `Enabled`,
   `EnableSearch`, `ShowDescriptions`, `ShowAliases` and `HighlightField`.
 
-[Unreleased]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.2.0...HEAD
+[Unreleased]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.0.3...1.1.0
 [1.0.3]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.0.2...1.0.3

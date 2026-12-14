@@ -202,10 +202,10 @@ clicking a field:
    It's positioned by its four edges instead of a fixed size, so it grows with
    the field if previews finish loading mid-animation.
 
-## Gotchas (v17/v18, no-build)
+## Gotchas (v17/v18/v19, no-build)
 
-- The package builds against 17.0.0 and the same binary runs on 17 and 18, so
-  the C# may only use APIs that exist in both. Nothing OpenAPI-related does.
+- The package builds against 17.0.0 and the same binary runs on 17, 18 and 19,
+  so the C# may only use APIs that exist in all three. Nothing OpenAPI-related does.
 - Decorators like `@customElement` and `@property` are TypeScript-only. Use
   `customElements.define(...)` and `static properties = { x: { state: true } }`.
 - Extend `UmbLitElement`, not `LitElement`. It provides the context
@@ -216,11 +216,12 @@ clicking a field:
 - Use `workspaceFooterApp` to host a custom element. A `workspaceAction` is
   api-driven and builds its own button.
 - `umbraco-package.json` lists `core.js` and `config.js` in its `importmap`, mapped
-  to themselves, so Umbraco adds the package version to their URLs as well.
+  to themselves, so Umbraco adds the package version to their URLs as well. Add
+  any new relatively imported file there too.
 
 ## Compatibility
 
-Umbraco 17 and 18. Everything the JS hooks into is the same on both: the view
+Umbraco 17, 18 and 19. Everything the JS hooks into is the same on all three: the view
 tab's `data-mark`, the `umb-workspace-footer` nesting, `uui-tab`'s inner
 `#button`, `umb-property[data-mark]` and `getOpenApiConfiguration()`. UUI 2.0
 (Umbraco 18) removed `uui-popover` and `uui-caret`, and neither is used.

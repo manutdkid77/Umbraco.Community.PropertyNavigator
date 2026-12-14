@@ -2,7 +2,7 @@
 
 [![NuGet version](https://img.shields.io/nuget/v/Umbraco.Community.PropertyNavigator?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Umbraco.Community.PropertyNavigator)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-3544B1?logo=umbraco)](https://marketplace.umbraco.com/package/umbraco.community.propertynavigator)
-[![Umbraco 17 | 18](https://img.shields.io/badge/Umbraco-17%20%7C%2018-3544B1?logo=umbraco)](https://umbraco.com)
+[![Umbraco 17 | 18 | 19](https://img.shields.io/badge/Umbraco-17%20%7C%2018%20%7C%2019-3544B1?logo=umbraco)](https://umbraco.com)
 [![Build](https://img.shields.io/github/actions/workflow/status/manutdkid77/Umbraco.Community.PropertyNavigator/build.yml?branch=main&logo=github&label=Build)](https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/github/license/manutdkid77/Umbraco.Community.PropertyNavigator?label=License)](LICENSE)
 
@@ -13,7 +13,7 @@ Find and jump to any property on a content node, straight from the Content view.
 ## Features
 
 Umbraco 13 had a Content app for jumping between fields. Property Navigator
-brings that back to the Umbraco 17 and 18 backoffice.
+brings that back to the Umbraco 17, 18 and 19 backoffice.
 
 - Click the **Content** view (top right) while you're already on it, and a
   dropdown lists every field on the node.
@@ -103,6 +103,7 @@ A custom `SearchPlaceholder` is shown as is, whatever those two settings are.
 |---|---|
 | 17.x | Supported (built against 17.0.0) |
 | 18.x | Supported from 1.1.0 |
+| 19.x | Supported from 1.3.0 |
 
 ## Contributing
 
