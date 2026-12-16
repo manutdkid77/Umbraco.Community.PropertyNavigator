@@ -6,6 +6,15 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1]
+
+### Fixed
+
+- On Umbraco 19 the settings request sent an empty bearer token, and every
+  backoffice load logged a deprecation warning naming the package. It now relies
+  on the auth cookie alone on 19, which also keeps the settings loading once
+  Umbraco 21 removes the token. Umbraco 17 and 18 are unchanged.
+
 ## [1.3.0]
 
 ### Added
@@ -115,7 +124,8 @@ First release, for Umbraco 17.
 - `appsettings.json` settings under `PropertyNavigator`: `Enabled`,
   `EnableSearch`, `ShowDescriptions`, `ShowAliases` and `HighlightField`.
 
-[Unreleased]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.3.0...HEAD
+[Unreleased]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.3.1...HEAD
+[1.3.1]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.3.0...1.3.1
 [1.3.0]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/manutdkid77/Umbraco.Community.PropertyNavigator/compare/1.0.3...1.1.0

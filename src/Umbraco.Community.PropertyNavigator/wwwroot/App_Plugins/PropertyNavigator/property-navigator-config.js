@@ -1,5 +1,5 @@
 // Loads the PropertyNavigator appsettings from the package's Management API endpoint, once per page.
-// Uses plain fetch + the backoffice token: umbHttpClient would send no auth here and turn the 401 into a forced re-login.
+// Uses plain fetch: umbHttpClient would send no auth here and turn the 401 into a forced re-login.
 
 import { UMB_AUTH_CONTEXT } from "@umbraco-cms/backoffice/auth";
 
@@ -30,13 +30,14 @@ export function getPropertyNavigatorConfig(host) {
 async function loadConfig(host) {
   const authContext = await host.getContext(UMB_AUTH_CONTEXT);
   if (!authContext) throw new Error("no auth context");
-  // In v17 token() is a placeholder the server swaps for the secure auth cookie, hence `credentials` too.
   const { base, credentials, token } = authContext.getOpenApiConfiguration();
+  // v17/v18 need the token; v19 drops getLatestToken() and authenticates by cookie alone (token() is a deprecated stub).
+  const headers =
+    typeof authContext.getLatestToken === "function"
+      ? { Authorization: `Bearer ${await token()}` }
+      : {};
 
-  const response = await fetch(`${base ?? ""}${CONFIG_PATH}`, {
-    headers: { Authorization: `Bearer ${await token()}` },
-    credentials,
-  });
+  const response = await fetch(`${base ?? ""}${CONFIG_PATH}`, { headers, credentials });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return { ...DEFAULT_CONFIG, ...(await response.json()) };
 }
